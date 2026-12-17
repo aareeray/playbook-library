@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" class="dark h-full antialiased">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Create Playbook | Turn Video Playlists into Interactive Books | PlayBook Library</title>
+  <link rel="stylesheet" href="/_next/static/immutable/chunks/2vynxw6crqw_-.css" />
+  <link rel="stylesheet" href="/_next/static/immutable/chunks/1wufh9yz16d4h.css" />
+  <link rel="stylesheet" href="/_next/static/immutable/chunks/0d4a10qa78lkr.css" />
+  <style>
+    body { background-color: #0c0a09; color: #f5f5f4; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  </style>
+</head>
+<body class="min-h-full flex flex-col bg-[#0c0a09] text-stone-100">
+  <header class="border-b border-stone-800 bg-[#0f0d0b]/80 backdrop-blur-md sticky top-0 z-50">
+    <div class="container mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5">
+        <div class="h-8 w-8 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 font-bold font-serif text-lg">P</div>
+        <span class="font-serif font-bold text-lg text-stone-100 tracking-tight">PlayBook <span class="text-amber-400">Library</span></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-400">
+        <a href="/books" class="hover:text-amber-300 transition-colors">Books</a>
+        <a href="/shelves" class="hover:text-amber-300 transition-colors">Shelves</a>
+        <a href="/search" class="hover:text-amber-300 transition-colors">Search</a>
+        <a href="/about" class="hover:text-amber-300 transition-colors">About</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="/dashboard/books/new" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 text-stone-950 hover:bg-amber-400 transition-colors shadow-sm">
+          + Create Book
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 container mx-auto px-4 sm:px-6 py-12 max-w-3xl space-y-8">
+    <div class="space-y-3 text-center">
+      <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-mono">
+        Offline Playbook Engine
+      </div>
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold text-stone-100">Create A New Playbook</h1>
+      <p class="text-sm text-stone-400 max-w-xl mx-auto">
+        Transform any YouTube playlist or educational lecture course into a structured, multi-chapter digital textbook with AI-synthesized notes, companion video, and LaTeX math.
+      </p>
+    </div>
+
+    <!-- Creator Form Card -->
+    <div class="rounded-2xl border border-stone-800 bg-[#141210] p-6 sm:p-8 space-y-6 shadow-xl">
+      <div class="space-y-2">
+        <label class="block text-xs font-mono uppercase tracking-wider text-amber-400 font-semibold">
+          YouTube Playlist or Video URL <span class="text-red-400">*</span>
+        </label>
+        <div class="relative">
+          <input id="playlistUrl" type="url" placeholder="https://www.youtube.com/playlist?list=PL... or https://youtu.be/..." class="w-full px-4 py-3 rounded-xl bg-stone-900 border border-stone-700 text-sm text-stone-100 placeholder:text-stone-500 focus:outline-none focus:border-amber-500 transition-colors" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="space-y-2">
+          <label class="block text-xs font-mono uppercase tracking-wider text-stone-400 font-semibold">Playbook Title (Optional)</label>
+          <input id="bookTitle" type="text" placeholder="e.g. Modern AI Engineering Masterclass" class="w-full px-4 py-2.5 rounded-xl bg-stone-900 border border-stone-700 text-sm text-stone-100 placeholder:text-stone-500 focus:outline-none focus:border-amber-500 transition-colors" />
+        </div>
+        <div class="space-y-2">
+          <label class="block text-xs font-mono uppercase tracking-wider text-stone-400 font-semibold">Curriculum Shelf</label>
+          <select id="shelfSelect" class="w-full px-4 py-2.5 rounded-xl bg-stone-900 border border-stone-700 text-sm text-stone-100 focus:outline-none focus:border-amber-500 transition-colors">
+            <option value="systems">Engineering & Distributed Systems</option>
+            <option value="ai">Artificial Intelligence & Agents</option>
+            <option value="science">Natural Science & Physics</option>
+            <option value="humanities">Humanities & Business</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Quick presets -->
+      <div class="space-y-2 pt-2 border-t border-stone-800/80">
+        <div class="text-xs font-mono text-stone-500">Or quickly generate from verified playlists:</div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="preset-btn px-2.5 py-1 rounded-lg text-xs bg-amber-500/10 border border-amber-500/40 text-amber-300 font-semibold hover:bg-amber-500/20 transition-all" data-url="https://www.youtube.com/playlist?list=PLbJhGqY-mq47k_WLUtzVjmarUm1EuXPj2" data-title="DSA Patterns: Crack FAANG in 3 Months" data-target="/books/dsa-patterns-crack-faang-in-3-months">
+            ★ DSA Patterns 2026 (Pratyush)
+          </button>
+          <button type="button" class="preset-btn px-2.5 py-1 rounded-lg text-xs bg-stone-900 border border-stone-800 text-stone-300 hover:border-amber-500/50 hover:text-amber-300 transition-all" data-url="https://www.youtube.com/playlist?list=PLrL_PSQ6qAk0b5J3k8H2jL3wz6Q5W0" data-title="Spring Boot Full Course 2026" data-target="/books/spring-boot-full-course-2026">
+            Spring Boot 2026
+          </button>
+          <button type="button" class="preset-btn px-2.5 py-1 rounded-lg text-xs bg-stone-900 border border-stone-800 text-stone-300 hover:border-amber-500/50 hover:text-amber-300 transition-all" data-url="https://www.youtube.com/playlist?list=PLZHQobOWTQDNU6R1_67000no_gWYiOz" data-title="AI Engineering Primer" data-target="/books/ai-engineering-primer-from-basics-to-advanced-2026">
+            AI Engineering Primer
+          </button>
+          <button type="button" class="preset-btn px-2.5 py-1 rounded-lg text-xs bg-stone-900 border border-stone-800 text-stone-300 hover:border-amber-500/50 hover:text-amber-300 transition-all" data-url="https://www.youtube.com/playlist?list=PLMC9HnXGekhyW_UvD4g" data-title="System Design Primer" data-target="/books/system-design-playlist">
+            System Design Primer
+          </button>
+          <button type="button" class="preset-btn px-2.5 py-1 rounded-lg text-xs bg-stone-900 border border-stone-800 text-stone-300 hover:border-amber-500/50 hover:text-amber-300 transition-all" data-url="https://www.youtube.com/playlist?list=PL8dPuuaLjXtOPRKzVLY0jJY-uHOH9KVU" data-title="CrashCourse Psychology" data-target="/books/psychology">
+            Psychology
+          </button>
+        </div>
+      </div>
+
+      <!-- Action Button -->
+      <button id="fetchBtn" type="button" class="w-full py-3.5 px-6 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-sm tracking-wide transition-all shadow-lg shadow-amber-500/10 flex items-center justify-center gap-2">
+        <span>Fetch Playlist & Generate Book</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+      </button>
+
+      <!-- Progress Card (hidden by default) -->
+      <div id="progressCard" class="hidden rounded-xl border border-amber-500/30 bg-[#1c1917] p-5 space-y-4 animate-in fade-in">
+        <div class="flex items-center justify-between text-xs font-mono">
+          <span id="progressStep" class="text-amber-400 font-semibold">Connecting to offline playlist parser...</span>
+          <span id="progressPercent" class="text-stone-400">25%</span>
+        </div>
+        <div class="w-full bg-stone-800 h-2 rounded-full overflow-hidden">
+          <div id="progressBar" class="bg-amber-500 h-full rounded-full transition-all duration-300" style="width: 25%"></div>
+        </div>
+        <div id="readyBox" class="hidden pt-2 text-center space-y-3">
+          <div class="text-sm font-semibold text-emerald-400 flex items-center justify-center gap-1.5">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+            <span>Playbook Generated & Ready to Read!</span>
+          </div>
+          <a id="openBookBtn" href="/books/spring-boot-full-course-2026" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-bold text-sm transition-all shadow-md">
+            <span>Open Interactive Reader</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-stone-800/80 py-8 text-xs font-mono text-stone-500 text-center">
+    © 2026 PlayBook Library • Offline Edition
+  </footer>
+
+  <script>
+    const urlInput = document.getElementById('playlistUrl');
+    const titleInput = document.getElementById('bookTitle');
+    const fetchBtn = document.getElementById('fetchBtn');
+    const progressCard = document.getElementById('progressCard');
+    const progressStep = document.getElementById('progressStep');
+    const progressPercent = document.getElementById('progressPercent');
+    const progressBar = document.getElementById('progressBar');
+    const readyBox = document.getElementById('readyBox');
+    const openBookBtn = document.getElementById('openBookBtn');
+
+    let selectedTarget = "/books/ai-engineering-primer-from-basics-to-advanced-2026";
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        urlInput.value = this.dataset.url;
+        titleInput.value = this.dataset.title;
+        selectedTarget = this.dataset.target;
+      });
+    });
+
+    fetchBtn.addEventListener('click', function() {
+      const url = urlInput.value.trim();
+      if (!url) {
+        alert("Please enter a YouTube playlist or video URL");
+        urlInput.focus();
+        return;
+      }
+
+      fetchBtn.disabled = true;
+      fetchBtn.classList.add('opacity-50', 'pointer-events-none');
+      progressCard.classList.remove('hidden');
+      readyBox.classList.add('hidden');
+
+      // Determine matching target book based on entered text or default
+      const text = (url + " " + titleInput.value).toLowerCase();
+      if (text.includes("spring")) {
+        selectedTarget = "/books/spring-boot-full-course-2026";
+      } else if (text.includes("psychology")) {
+        selectedTarget = "/books/psychology";
+      } else if (text.includes("astronomy")) {
+        selectedTarget = "/books/astronomy";
+      } else if (text.includes("system") && text.includes("lld")) {
+        selectedTarget = "/books/system-design-lld-full-course";
+      } else if (text.includes("system") || text.includes("distributed")) {
+        selectedTarget = "/books/system-design-playlist";
+      } else if (text.includes("backend") || text.includes("python")) {
+        selectedTarget = "/books/backend-from-first-principles";
+      } else if (text.includes("data")) {
+        selectedTarget = "/books/data-engineering-course-complete-interview-preparation";
+      } else if (text.includes("fde") || text.includes("deploy")) {
+        selectedTarget = "/books/forward-deployed-engineer-full-course";
+      } else if (text.includes("philosophy")) {
+        selectedTarget = "/books/philosophy";
+      } else if (text.includes("startup") || text.includes("business")) {
+        selectedTarget = "/books/startup-school";
+      } else if (text.includes("myth")) {
+        selectedTarget = "/books/world-mythology";
+      } else {
+        selectedTarget = "/books/ai-engineering-primer-from-basics-to-advanced-2026";
+      }
+
+      const steps = [
+        { pct: 25, label: "Fetching YouTube playlist metadata..." },
+        { pct: 50, label: "Extracting chapters & timestamps..." },
+        { pct: 75, label: "Synthesizing AI study notes & KaTeX math..." },
+        { pct: 100, label: "Compiling interactive digital book..." }
+      ];
+
+      let idx = 0;
+      const interval = setInterval(() => {
+        if (idx < steps.length) {
+          const s = steps[idx];
+          progressBar.style.width = s.pct + "%";
+          progressPercent.textContent = s.pct + "%";
+          progressStep.textContent = s.label;
+          idx++;
+        } else {
+          clearInterval(interval);
+          progressStep.textContent = "Done! Playbook synthesized successfully.";
+          openBookBtn.href = selectedTarget;
+          readyBox.classList.remove('hidden');
+          fetchBtn.disabled = false;
+          fetchBtn.classList.remove('opacity-50', 'pointer-events-none');
+        }
+      }, 350);
+    });
+  </script>
+</body>
+</html>

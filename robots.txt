@@ -1,0 +1,15 @@
+User-Agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /dashboard
+Disallow: /dashboard/
+Disallow: /sign-in
+Disallow: /sign-in/
+Disallow: /sign-up
+Disallow: /sign-up/
+Disallow: /api/
+Disallow: /search
+
+Host: https://playbooklibrary.vercel.app
+Sitemap: https://playbooklibrary.vercel.app/sitemap.xml

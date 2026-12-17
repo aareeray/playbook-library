@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1c1917" />
+      <stop offset="100%" stop-color="#0c0a09" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+  </defs>
+
+  <!-- Container matching dark academia theme -->
+  <rect width="32" height="32" rx="7" fill="url(#bgGrad)" stroke="#f59e0b" stroke-opacity="0.4" stroke-width="1.2" />
+
+  <!-- Open Book Icon in Amber Gold -->
+  <path d="M7 9C8.5 7.5 11 7 15 8V23C11 22 8.5 22.5 7 24V9Z" fill="none" stroke="url(#goldGrad)" stroke-width="1.8" stroke-linejoin="round" />
+  <path d="M25 9C23.5 7.5 21 7 17 8V23C21 22 23.5 22.5 25 24V9Z" fill="none" stroke="url(#goldGrad)" stroke-width="1.8" stroke-linejoin="round" />
+  <line x1="16" y1="8" x2="16" y2="23" stroke="#f59e0b" stroke-width="1.2" stroke-linecap="round" opacity="0.7" />
+</svg>
